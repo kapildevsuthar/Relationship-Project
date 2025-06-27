@@ -1,10 +1,15 @@
-@extends('layouts.app')
+    @extends('layouts.app')
 
 @section('content')
 <div class="container">
    
     <a href="{{ route('country.create') }}" class="btn btn-primary mb-3">Add NewCountry</a>
-
+@if (session('success'))
+    <div class="alert alert-success alert-dismissible fade show" >
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
     
 
     <table class="table table-bordered table-stripped">

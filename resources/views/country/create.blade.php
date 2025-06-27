@@ -2,7 +2,8 @@
 
 @section('content')
 <div class="container">
-    <h1 class="text-center">Create Country</h1>
+    <h1 class="text-center text-3xl font-bold underline">Create Country</h1>
+    
     <form action="{{ route('country.store') }}" method="POST">
         @csrf
         <div class="mb-3">
