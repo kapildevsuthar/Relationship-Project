@@ -36,13 +36,15 @@ public function index()
      */
     public function store(Request $request)
     {
-         $request->validate([
         
-            'cname' => 'required',
-            'population' => 'required',
-            'capital' => 'required',
-            'pname' => 'required',
-            'age' => 'required',
+         $request->validate([
+
+         'cname' => 'required|string|max:255',
+        'population' => 'required|integer|min:1|max:1000000000',
+        'capital' => 'required|string|max:255',
+        'pname' => 'required|string|max:255',
+        'age' => 'required|integer|min:25|max:85',
+
         ]);
       
          // for create the data-  
@@ -90,11 +92,11 @@ public function index()
     public function update(Request $request, $id)
 {
     $request->validate([
-        'cname' => 'required',
-        'population' => 'required',
-        'capital' => 'required',
-        'pname' => 'required',
-        'age' => 'required',
+        'cname' => 'required|string|max:255',
+        'population' => 'required|integer|min:1|max:1000000000',
+        'capital' => 'required|string|max:255',
+        'pname' => 'required|string|max:255',
+        'age' => 'required|integer|min:25|max:100',
     ]);
 
     // Find the country
@@ -105,7 +107,7 @@ public function index()
         'cname' => $request->cname,
         'population' => $request->population,
         'capital' => $request->capital,
-    ]);
+    ]);   
 
     
     $primeMinister = $country->primeMinister;        // uses the relation
