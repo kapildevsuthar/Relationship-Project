@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\MteacherController;
 use App\Http\Controllers\StudentController;
+
 use App\Http\Controllers\TeacherController;
 
 Route::get('/', function () {

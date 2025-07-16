@@ -89,7 +89,7 @@ class MteacherController extends Controller
         $request->validate([
             'name' => 'required|string|min:3|max:20',
             'subject' => 'required|string|min:3|max:50',
-            'experience' => 'nullable|integer|min:0|max:30',
+            'experience' => 'nullable|string|min:0|max:30',
             'availability' => 'required',
             'classrooms' => 'nullable|array',
             'classrooms.*' => 'exists:classrooms,id',
